@@ -13,10 +13,15 @@ LINE = (
     "Never once the hand that pressed the button."
 )
 
+# The competition gate: the line must be a non-empty one-liner of at most
+# 140 characters. Named so the bound lives in one place, not in a literal.
+MIN_LEN = 1
+MAX_LEN = 140
+
 
 def main() -> int:
-    if not 1 <= len(LINE) <= 140:
-        raise SystemExit(f"line is {len(LINE)} chars, gate wants 1-140")
+    if not MIN_LEN <= len(LINE) <= MAX_LEN:
+        raise SystemExit(f"line is {len(LINE)} chars, gate wants {MIN_LEN}-{MAX_LEN}")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     if len(sys.argv) > 1:
         out_path = sys.argv[1]
